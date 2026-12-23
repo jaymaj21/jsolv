@@ -1,0 +1,167 @@
+1
+00:00:00,420 --> 00:00:02,093
+Thirty seconds to deadline.
+
+2
+00:00:02,193 --> 00:00:06,171
+Two articles. Both saved. Only one has been
+validated.
+
+3
+00:00:07,011 --> 00:00:09,217
+Java sees an Article either way.
+
+4
+00:00:09,317 --> 00:00:11,223
+So which one are we about to publish?
+
+5
+00:00:12,063 --> 00:00:13,331
+Meet JSOLV.
+
+6
+00:00:13,431 --> 00:00:16,257
+Give the Java compiler a rule from your
+newsroom.
+
+7
+00:00:17,097 --> 00:00:19,453
+Put two labels on the parameter to publish.
+
+8
+00:00:19,553 --> 00:00:21,290
+Persisted. Validated.
+
+9
+00:00:21,390 --> 00:00:23,981
+Now every checked call has to supply both.
+
+10
+00:00:24,821 --> 00:00:26,942
+Here's the bug. We save the draft.
+
+11
+00:00:27,042 --> 00:00:29,227
+On a normal day, we validate it.
+
+12
+00:00:29,327 --> 00:00:31,961
+On a rush job, someone added a shortcut.
+
+13
+00:00:32,801 --> 00:00:34,730
+Follow those paths back together.
+
+14
+00:00:34,830 --> 00:00:38,722
+Both have a saved article. Only one has
+proof of validation.
+
+15
+00:00:39,562 --> 00:00:42,366
+JSOLV stops the build at the call to
+publish.
+
+16
+00:00:42,466 --> 00:00:44,929
+Missing Validated. There's your shortcut.
+
+17
+00:00:45,769 --> 00:00:48,146
+Move validation onto the shared path.
+
+18
+00:00:48,246 --> 00:00:52,970
+The validator adds its own label, and
+promises to preserve the ones it received.
+
+19
+00:00:53,810 --> 00:00:55,291
+Now the call passes.
+
+20
+00:00:55,391 --> 00:01:00,841
+Same Article type. No extra wrappers. No
+labels to repeat on local variables.
+
+21
+00:01:01,681 --> 00:01:03,982
+You still write and test the validator.
+
+22
+00:01:04,082 --> 00:01:08,720
+JSOLV trusts what your methods promise,
+then checks how the results are used.
+
+23
+00:01:09,560 --> 00:01:14,050
+To try it, clone the repository and run
+Maven clean install once.
+
+24
+00:01:14,150 --> 00:01:17,210
+That puts the tools in your local Maven
+repository.
+
+25
+00:01:18,050 --> 00:01:21,643
+Copy the Maven setup from the example app
+into your project.
+
+26
+00:01:21,743 --> 00:01:24,599
+It wires in the annotations, the generator,
+
+27
+00:01:24,599 --> 00:01:27,256
+and the compiler's annotation processor.
+
+28
+00:01:28,096 --> 00:01:30,708
+Now imagine your editor wants final
+approval.
+
+29
+00:01:30,808 --> 00:01:35,767
+Open the properties file beside your
+project POM, and add one word. Approved.
+
+30
+00:01:36,607 --> 00:01:40,350
+On the next build, Maven generates the new
+Java annotation.
+
+31
+00:01:40,450 --> 00:01:44,442
+Use it on the approval method and require
+it at publication.
+
+32
+00:01:44,442 --> 00:01:46,304
+The checker stays untouched.
+
+33
+00:01:47,144 --> 00:01:48,540
+What else could you catch?
+
+34
+00:01:48,640 --> 00:01:51,786
+An invoice queued for payment before
+reconciliation.
+
+35
+00:01:51,886 --> 00:01:54,391
+A report sent to a client before redaction.
+
+36
+00:01:55,231 --> 00:01:58,270
+Pick one rule your team keeps checking in
+code review.
+
+37
+00:01:58,370 --> 00:01:59,851
+Make it part of the build.
+
+38
+00:01:59,951 --> 00:02:01,702
+Try JSOLV on GitHub.
